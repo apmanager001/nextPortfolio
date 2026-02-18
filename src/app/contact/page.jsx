@@ -1,4 +1,13 @@
 import React from "react";
+import {
+  Mail,
+  MessageCircle,
+  Github,
+  Linkedin,
+  Instagram,
+  Twitter,
+} from "lucide-react";
+import ContactForm from "../components/ContactForm";
 
 export const metadata = {
   title: "Contact",
@@ -42,69 +51,105 @@ export const metadata = {
 
 const Contact = () => {
   return (
-    <div className="p-8 mt-8 max-w-lg mx-auto">
-      {/* <h1 className="text-4xl text-gray-400 sm:text-4xl font-bold mb-4">
-        Contact Form
-      </h1>
-      <form>
-        <div className="p-2 w-full">
-          <div className="relative">
-            <label
-              htmlFor="name"
-              className="leading-7 py-4 text-lg text-gray-500"
-            >
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required=""
-              className="input input-bordered w-full "
-            />
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 pb-16 pt-6 sm:pt-10">
+      <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start">
+        {/* Intro + Form */}
+        <div className="space-y-6">
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#cfff04]">
+              Contact
+            </p>
+            <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+              Let&apos;s work together.
+            </h1>
+            <p className="max-w-xl text-sm sm:text-base text-base-content/80 leading-relaxed">
+              Whether you&apos;re looking for a developer to help ship a
+              product, want to collaborate on something new, or just want to say
+              hi, feel free to reach out.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/5 via-slate-900/90 to-black/95 p-5 sm:p-6 shadow-[0_18px_70px_rgba(0,0,0,0.85)]">
+            <ContactForm />
           </div>
         </div>
-        <div className="p-2 w-full">
-          <div className="relative">
-            <label
-              htmlFor="email"
-              className="leading-7 py-4 text-lg text-gray-500"
-            >
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required=""
-              className="input input-bordered w-full"
-            />
+
+        {/* Direct contact + socials */}
+        <div className="space-y-6">
+          <div className="rounded-3xl border border-white/10 bg-black/60 p-5 shadow-[0_18px_60px_rgba(0,0,0,0.85)]">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-[#cfff04] to-[#00ff88] text-black shadow-[0_0_20px_rgba(207,255,4,0.7)]">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.18em] text-base-content/60">
+                  Email
+                </p>
+                <p className="text-sm font-semibold">
+                  <a
+                    href="mailto:contact@robertfoley.us"
+                    className="hover:text-[#cfff04] transition-colors"
+                  >
+                    contact@robertfoley.us
+                  </a>
+                </p>
+              </div>
+            </div>
+            <p className="text-xs text-base-content/70">
+              Prefer email? Reach out directly and I&apos;ll get back as soon as
+              I can.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-black/60 p-5 shadow-[0_18px_60px_rgba(0,0,0,0.85)] space-y-4">
+            <div className="flex items-center gap-2">
+              <MessageCircle className="w-4 h-4 text-[#cfff04]" />
+              <p className="text-sm font-semibold">Or reach out via social</p>
+            </div>
+            <p className="text-xs text-base-content/70">
+              I&apos;m most active on GitHub and LinkedIn, but you can also find
+              me on Instagram and X.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://github.com/apmanager001"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-sm btn-ghost rounded-full border border-white/15 bg-black/40 hover:border-[#cfff04] hover:bg-black/80 gap-2"
+              >
+                <Github className="w-4 h-4" />
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/robertfoleyiii/"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-sm btn-ghost rounded-full border border-white/15 bg-black/40 hover:border-[#cfff04] hover:bg-black/80 gap-2"
+              >
+                <Linkedin className="w-4 h-4" />
+                LinkedIn
+              </a>
+              <a
+                href="https://www.instagram.com/foleyautamatic/"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-sm btn-ghost rounded-full border border-white/15 bg-black/40 hover:border-[#cfff04] hover:bg-black/80 gap-2"
+              >
+                <Instagram className="w-4 h-4" />
+                Instagram
+              </a>
+              <a
+                href="https://x.com/RobertFoley_"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-sm btn-ghost rounded-full border border-white/15 bg-black/40 hover:border-[#cfff04] hover:bg-black/80 gap-2"
+              >
+                <Twitter className="w-4 h-4" />X
+              </a>
+            </div>
           </div>
         </div>
-        <div className="p-2 w-full">
-          <div className="relative">
-            <label
-              htmlFor="message"
-              className="leading-7 py-4 text-lg text-gray-500"
-            >
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              required=""
-              className=" w-full textarea textarea-bordered h-44"
-            ></textarea>
-          </div>
-        </div>
-        <div className="p-2 w-full flex justify-center">
-          <button type="submit" className="flex btn btn-primary btn-md">
-            Send
-          </button>
-        </div>
-      </form> */}
-      <span>Send me an email at:</span>
-      <h1 className="text-xl font-bold">contact@robertfoley.us</h1>
+      </div>
     </div>
   );
 };

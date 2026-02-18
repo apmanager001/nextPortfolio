@@ -1,9 +1,10 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import Header from "./homePage/header";
 import { Toaster } from "react-hot-toast";
-import Footer from "./homePage/footer";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import { ThemeProvider } from "./components/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -185,34 +186,43 @@ export default function RootLayout({ children }) {
         <meta name="msapplication-TileColor" content="#000000" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-gradient-to-br from-[#020617] via-[#020617] to-black text-base-content`}
       >
-        <Toaster
-          position={"top-left"}
-          toastOptions={{
-            duration: 5000,
-            style: {
-              border: "2px solid #000",
-              padding: "22px",
-              color: "#713200",
-              fontSize: "16px",
-              fontWeight: "700",
-            },
-            success: {
+        <ThemeProvider>
+          <Toaster
+            position={"top-left"}
+            toastOptions={{
+              duration: 5000,
               style: {
-                background: "#90EE90",
+                border: "1px solid rgba(207,255,4,0.8)",
+                padding: "16px",
+                color: "#e5e7eb",
+                fontSize: "14px",
+                fontWeight: "600",
+                background:
+                  "radial-gradient(circle at top left, rgba(207,255,4,0.18), rgba(15,23,42,0.98))",
+                boxShadow: "0 12px 40px rgba(0,0,0,0.7)",
               },
-            },
-            error: {
-              style: {
-                background: "#ff9494",
+              success: {
+                style: {
+                  background:
+                    "linear-gradient(135deg, rgba(34,197,94,0.2), rgba(15,23,42,0.98))",
+                },
               },
-            },
-          }}
-        />
-        <Header />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+              error: {
+                style: {
+                  background:
+                    "linear-gradient(135deg, rgba(248,113,113,0.2), rgba(15,23,42,0.98))",
+                },
+              },
+            }}
+          />
+          <Navbar />
+          <main className="pt-24 flex min-h-[calc(100vh-6rem)] flex-col">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
