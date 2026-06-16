@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Linkedin,
   Github,
@@ -68,7 +69,7 @@ const Me = () => {
                 target="_blank"
                 className="block"
               >
-                <img className="h-8" src="/substack.png" />
+                <Image className="h-8" src="/substack.png" />
               </Link>
               <Link
                 href="https://www.instagram.com/foleyautamatic/"
@@ -87,7 +88,7 @@ const Me = () => {
         </div>
 
         <div className="w-full lg:w-2/5">
-          <img
+          <Image
             src="/profile.jpg"
             className="rounded-none lg:rounded-lg shadow-2xl hidden lg:block h-[575px] object-cover object-[70%_center]"
             alt="profile picture"

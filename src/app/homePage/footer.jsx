@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link';
 import { Linkedin, Github, Instagram, Twitter } from "lucide-react";
+import Image from 'next/image';
 
 const Footer = () => {
   return (
@@ -66,7 +67,7 @@ const Footer = () => {
               target="_blank"
               className="block"
             >
-              <img className="h-8" src="/substack.png" />
+              <Image className="h-8" src="/substack.png" width={32} height={32} />
             </Link>
             <Link
               href="https://www.instagram.com/foleyautamatic/"

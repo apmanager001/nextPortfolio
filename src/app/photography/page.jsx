@@ -1,5 +1,5 @@
 import React from "react";
-import { Camera, Image, GalleryHorizontalEnd } from "lucide-react";
+import { Camera, Image as ImageIcon, GalleryHorizontalEnd, ImageOffIcon } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
 import PhotoGallery from "../components/PhotoGallery";
 
@@ -145,7 +145,7 @@ const Photography = () => {
             <div className="flex flex-wrap justify-center gap-4 text-xs sm:text-sm text-base-content/70">
               <div className="rounded-2xl border border-white/10 bg-black/40 px-4 py-3 min-w-[150px] flex flex-col items-center gap-1">
                 <div className="flex items-center gap-2">
-                  <Image className="w-4 h-4 text-[#cfff04]" />
+                  <ImageIcon className="w-4 h-4 text-[#cfff04]" />
                   <span className="font-semibold">Collections</span>
                 </div>
                 <span className="text-lg font-semibold text-[#cfff04]">3</span>

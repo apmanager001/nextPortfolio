@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
+import Image from "next/image";
 import AnimatedSection from "./components/AnimatedSection";
 import ProjectGrid from "./components/ProjectGrid";
 import SkillsGrid from "./components/SkillsGrid";
@@ -105,10 +106,12 @@ export default function Home() {
           <div className="relative h-72 w-72 sm:h-80 sm:w-80 rounded-[2.25rem] border border-white/10 bg-gradient-to-b from-white/10 via-slate-900/90 to-black/95 p-1 shadow-[0_18px_80px_rgba(0,0,0,0.85)]">
             <div className="relative h-full w-full overflow-hidden rounded-[1.9rem]">
               <div className="absolute inset-0 bg-gradient-to-tr from-[#cfff04]/20 via-transparent to-[#00ff88]/25 mix-blend-screen" />
-              <img
+              <Image
                 src="/profile.jpg"
                 alt="Robert Foley"
                 className="h-full w-full object-cover"
+                width={400}
+                height={400}
               />
             </div>
           </div>

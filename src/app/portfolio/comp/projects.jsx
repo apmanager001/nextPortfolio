@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Globe, Package } from "lucide-react";
 import Script from "next/script";
@@ -6,6 +7,17 @@ import Script from "next/script";
 const ProjectSection = () => {
   const projects = [
     {
+      key: 1,
+      title: "Stock Tape Deck",
+      href: "https://stock.coupgroup.com",
+      imgSrc: "/projects/quilted2.png",
+      type: "website",
+      badges: ["React", "Mongo DB", "Express", "Node"],
+      description:
+        "This project was a group effort. I worked on the frontend and someone else worked on backend. This project gave me experience working and communicating with someone else. It was important to communicate what data was needed from backend for the site to work.",
+    },
+    {
+      key: 2,
       title: "NPM Package: react-fill-calendar",
       href: "https://www.npmjs.com/package/react-fill-calendar",
       imgSrc: "/projects/calendar2.png",
@@ -15,6 +27,7 @@ const ProjectSection = () => {
         "NPM",
         "Calendar",
         <img
+          key="npm-downloads"
           src="https://img.shields.io/npm/dw/react-fill-calendar"
           alt="NPM Downloads"
         />,
@@ -23,6 +36,7 @@ const ProjectSection = () => {
         "A lightweight, customizable React calendar component that automatically fills and highlights dates passed in as props. Designed for simplicity, reusability, and easy styling with Tailwind and DaisyUI.",
     },
     {
+      key: 3,
       title: "Quilted Chronicles",
       href: "https://quiltedchronicles.org",
       imgSrc: "/projects/quilted2.png",
@@ -32,6 +46,7 @@ const ProjectSection = () => {
         "This project was a group effort. I worked on the frontend and someone else worked on backend. This project gave me experience working and communicating with someone else. It was important to communicate what data was needed from backend for the site to work.",
     },
     {
+      key: 4,
       title: "My Trip Map",
       href: "https://mytripmaps.com",
       imgSrc: "/projects/tripmaps.png",
@@ -59,6 +74,7 @@ const ProjectSection = () => {
     //     "This project was built for a client and changed to a SAAS. I had close communication with the client on what was needed to help manage their clients. Specifically, what information needs to be stored and explaining how secure their clients data is.",
     // },
     {
+      key: 5,
       title: "Locale Michigan",
       href: "https://localemichigan.com",
       imgSrc: "/projects/michigan.png",
@@ -68,6 +84,7 @@ const ProjectSection = () => {
         "This project was created to try to build a directory website for Michigan. It includes Lakes, Parks, and other places to visit in Michigan. It is a work in progress and I am adding more features as needed.",
     },
     {
+      key: 6,
       title: "Boring Squirrel",
       href: "https://boringsquirrel.com",
       imgSrc: "/projects/bsquir.png",
@@ -77,8 +94,9 @@ const ProjectSection = () => {
         "This project is a passion project for me. I wanted to build a project that allows users to play strategic/board games and challange each other to get high scores. This is an ongoing project and I am adding more games and features as needed.",
     },
     {
+        key: 7,
       title: "Cosmic Journal",
-      href: "https://cosmicjournal.app",
+      href: "https://journal.coupgroup.com",
       imgSrc: "/projects/cosmicJournal.png",
       type: "website",
       badges: ["React", "Next.js", "Tailwind", "Supabase"],
@@ -86,6 +104,7 @@ const ProjectSection = () => {
         "This project is about helping users build positive and meaningful habits. Using best practise of journaling. Each day the user can discribe their day and mood they were in. This allows them to look back on their days and see patterns and improvements. Still a work in progress as I build out new features, but fully functional.",
     },
     {
+      key: 8,
       title: "NPM Package: simple-react-heatcalendar",
       href: "https://www.npmjs.com/package/simple-react-heatcalendar",
       imgSrc: "/projects/npm.jpg",
@@ -178,10 +197,12 @@ const ProjectSection = () => {
             className="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 border border-base-300 group"
           >
             <figure className="relative overflow-hidden">
-              <img
+              <Image
                 src={project.imgSrc}
                 className="h-48 w-full object-cover group-hover:scale-110 transition-transform duration-300"
                 alt={`${project.title} preview`}
+                width={800}
+                height={600}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
                 <Link

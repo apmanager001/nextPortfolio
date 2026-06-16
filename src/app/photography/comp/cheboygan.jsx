@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
 
@@ -30,10 +31,12 @@ const Cheboygan = () => {
               id={`carousel-${index}`}
               className="carousel-item relative w-full h-full"
             >
-              <img
+              <Image
                 src={photo}
                 alt={`Cheboygan Photo ${index + 1}`}
                 className="w-full h-full object-cover"
+                width={800}
+                height={600}
               />
 
               {/* Navigation Overlay */}
@@ -85,10 +88,12 @@ const Cheboygan = () => {
           {images.map((photo, index) => (
             <div key={index} className="flex-shrink-0">
               <Link href={`photography/#carousel-${index}`}>
-                <img
+                <Image
                   src={photo}
                   alt={`Thumbnail ${index + 1}`}
                   className="w-16 h-16 object-cover rounded-lg cursor-pointer border-2 border-base-300 hover:border-primary transition-colors duration-200 hover:scale-105"
+                  width={64}
+                  height={64}
                 />
               </Link>
             </div>

@@ -1,5 +1,8 @@
 import nodemailer from "nodemailer";
 
+const TURNSTILE_VERIFY_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
 function validatePayload({ name, email, message }) {
   if (!name || !email || !message) {
     return "Missing required fields.";
@@ -15,6 +18,31 @@ function validatePayload({ name, email, message }) {
   }
 
   return null;
+}
+
+async function verifyTurnstileToken(token) {
+  const secret = process.env.CF_TURNSTILE_SECRET;
+  if (!secret) {
+    throw new Error("Turnstile secret is not configured.");
+  }
+
+  const body = new URLSearchParams({
+    secret,
+    response: token,
+  });
+
+  const verifyResponse = await fetch(TURNSTILE_VERIFY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+
+  if (!verifyResponse.ok) {
+    throw new Error("Turnstile verification request failed.");
+  }
+
+  const verificationResult = await verifyResponse.json();
+  return verificationResult;
 }
 
 function createTransporter() {
@@ -37,7 +65,7 @@ function createTransporter() {
 
 export async function POST(request) {
   try {
-    const { name, email, message } = await request.json();
+    const { name, email, message, cfTurnstileResponse } = await request.json();
 
     const validationError = validatePayload({ name, email, message });
     if (validationError) {
@@ -47,11 +75,34 @@ export async function POST(request) {
       });
     }
 
+    if (!cfTurnstileResponse) {
+      return new Response(
+        JSON.stringify({ error: "Turnstile token is required." }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+    }
+
+    const verificationResult = await verifyTurnstileToken(cfTurnstileResponse);
+    if (!verificationResult.success) {
+      console.warn("Turnstile verification failed", verificationResult);
+      return new Response(
+        JSON.stringify({
+          error: "Turnstile verification failed. Please try again.",
+        }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+    }
+
     const transporter = createTransporter();
 
     const to = process.env.CONTACT_RECIPIENT || "contact@robertfoley.us";
-    const from =
-      process.env.ZOHO_SMTP_FROM || process.env.ZOHO_SMTP_USER || to;
+    const from = process.env.ZOHO_SMTP_FROM || process.env.ZOHO_SMTP_USER || to;
 
     await transporter.sendMail({
       from,

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Calendar, ExternalLink } from "lucide-react";
 
@@ -92,7 +93,7 @@ const TopBlogs = () => {
               >
                 <div className="h-1/2 relative overflow-hidden rounded-t-2xl">
                   {imageUrl && (
-                    <img
+                    <Image
                       src={imageUrl}
                       alt={title}
                       className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-300"
