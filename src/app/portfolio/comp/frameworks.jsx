@@ -68,7 +68,7 @@ const Frameworks = () => {
           link: "https://www.npmjs.com/package/leaflet",
         },
         { name: "Heroku", icon: "🚀", link: "https://www.heroku.com/" },
-        { name: "Lucide React", icon: "🌐", link: "https://lucide.dev/icons/" },
+        { name: "Lucide React", icon: "🌐", link: "https://lucide.us/icons/" },
         { name: "React Hot Toast", icon: "🍞", link: "https://www.npmjs.com/package/react-hot-toast" },
       ],
     },

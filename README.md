@@ -27,7 +27,6 @@ A modern, responsive portfolio website built with Next.js, showcasing full-stack
 
 ### **Blog Integration**
 
-- **RSS Feed Integration**: Automatic blog post fetching from Substack
 - **Search Functionality**: Real-time search through blog content
 - **Responsive Blog Cards**: Modern card design with featured images
 - **Social Sharing**: Optimized Open Graph and Twitter Card support
@@ -178,11 +177,10 @@ The project is optimized for deployment on:
 Create a `.env.local` file for any environment-specific configurations:
 
 ```env
-# Google Analytics
-NEXT_PUBLIC_GA_ID=your-google-analytics-id
+# Umami Analytics
+NEXT_PUBLIC_UMAMI_SRC=https://your-umami-domain/script.js
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=your-umami-website-id
 
-# RSS Feed URL
-NEXT_PUBLIC_RSS_FEED_URL=your-substack-rss-feed
 ```
 
 ## 📊 Performance
@@ -208,7 +206,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Contact
 
 - **Email**: contact@robertfoley.us
-- **Website**: [robertfoley.dev](https://robertfoley.dev)
+- **Website**: [robertfoley.us](https://robertfoley.us)
 - **LinkedIn**: [Robert Foley](https://linkedin.com/in/robertfoley)
 - **GitHub**: [@robertfoley](https://github.com/robertfoley)
 

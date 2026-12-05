@@ -23,12 +23,10 @@ export const metadata = {
     title: "Travel Adventures | Robert Foley",
     description:
       "Explore my travel adventures around the world. Interactive map showing 15+ countries visited across 4 continents, from France to Japan, Thailand to Cambodia.",
-    url: "https://robertfoley.dev/travel",
+    url: "https://robertfoley.us/travel",
     images: [
       {
-        url: "/globe.svg",
-        width: 1200,
-        height: 630,
+        url: "/photos/thailand/16.jpg",
         alt: "Robert Foley Travel Map - World Travel Adventures",
       },
     ],
@@ -38,10 +36,10 @@ export const metadata = {
     title: "Travel Adventures | Robert Foley",
     description:
       "Explore my travel adventures around the world with an interactive map showing 15+ countries visited.",
-    images: ["/globe.svg"],
+    images: ["/photos/thailand/16.jpg"],
   },
   alternates: {
-    canonical: "https://robertfoley.dev/travel",
+    canonical: "https://robertfoley.us/travel",
   },
 };
 

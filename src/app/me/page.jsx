@@ -10,6 +10,11 @@ import {
   Briefcase,
 } from "lucide-react";
 
+export const metadata = {
+  title: "Me",
+  robots: { index: false, follow: false },
+};
+
 const Me = () => {
   return (
     <div className="font-sans antialiased text-gray-900 leading-normal tracking-wider bg-cover bg-bottom bg-[url('/photos/7.jpg')]">
@@ -63,13 +68,6 @@ const Me = () => {
                 className="block text-gray-600 transition-all duration-500 hover:text-green-700 "
               >
                 <Github />
-              </Link>
-              <Link
-                href="https://robertfoley.substack.com/"
-                target="_blank"
-                className="block"
-              >
-                <Image className="h-8" src="/substack.png" />
               </Link>
               <Link
                 href="https://www.instagram.com/foleyautamatic/"

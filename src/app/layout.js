@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://robertfoley.dev"),
+  metadataBase: new URL("https://robertfoley.us"),
   title: {
     default: "Robert Foley - Full Stack Developer & Traveler",
     template: "%s | Robert Foley",
@@ -46,7 +46,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://robertfoley.dev",
+    url: "https://robertfoley.us",
     siteName: "Robert Foley",
     title: "Robert Foley - Full Stack Developer & Traveler",
     description:
@@ -54,8 +54,6 @@ export const metadata = {
     images: [
       {
         url: "/profile.jpg",
-        width: 1200,
-        height: 630,
         alt: "Robert Foley - Full Stack Developer",
       },
     ],
@@ -66,7 +64,7 @@ export const metadata = {
     description:
       "Full-stack developer passionate about creating innovative web applications. Explore my portfolio, travel adventures, and photography from around the world.",
     images: ["/profile.jpg"],
-    creator: "@robertfoley",
+    creator: "@RobertFoley_",
   },
   robots: {
     index: true,
@@ -79,36 +77,27 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
-    yahoo: "your-yahoo-verification-code",
-  },
-  alternates: {
-    canonical: "https://robertfoley.dev",
-  },
 };
+
+const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_SRC;
+const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        {/* Google Analytics */}
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-VM3VC7YZLK"
-        ></Script>
-        <Script id="google-analytics">
-          {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', 'G-VM3VC7YZLK');`}
-        </Script>
+        {/* Umami Analytics */}
+        {umamiSrc && umamiWebsiteId && (
+          <Script
+            src={umamiSrc}
+            data-website-id={umamiWebsiteId}
+            strategy="afterInteractive"
+            defer
+          />
+        )}
 
         {/* Structured Data - Person Schema */}
-        <Script
-          id="structured-data-person"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -118,12 +107,13 @@ export default function RootLayout({ children }) {
               jobTitle: "Full Stack Developer",
               description:
                 "Full-stack developer passionate about creating innovative web applications",
-              url: "https://robertfoley.dev",
-              image: "https://robertfoley.dev/profile.jpg",
+              url: "https://robertfoley.us",
+              image: "https://robertfoley.us/profile.jpg",
               sameAs: [
-                "https://github.com/robertfoley",
-                "https://linkedin.com/in/robertfoley",
-                "https://twitter.com/robertfoley",
+                "https://github.com/apmanager001",
+                "https://www.linkedin.com/in/robertfoleyiii/",
+                "https://x.com/RobertFoley_",
+                "https://www.instagram.com/foleyautamatic/",
               ],
               knowsAbout: [
                 "React",
@@ -143,38 +133,22 @@ export default function RootLayout({ children }) {
         />
 
         {/* Structured Data - Website Schema */}
-        <Script
-          id="structured-data-website"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "Robert Foley",
-              url: "https://robertfoley.dev",
+              url: "https://robertfoley.us",
               description: "Full-stack developer portfolio and travel blog",
               author: {
                 "@type": "Person",
                 name: "Robert Foley",
               },
-              potentialAction: {
-                "@type": "SearchAction",
-                target:
-                  "https://robertfoley.dev/blog?search={search_term_string}",
-                "query-input": "required name=search_term_string",
-              },
             }),
           }}
         />
-
-        {/* Preconnect to external domains */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
 
         {/* Favicon - handled automatically by Next.js App Router */}
 

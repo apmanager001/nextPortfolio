@@ -1,28 +1,43 @@
 "use client";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 
 const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
 
+const listeners = new Set();
+
+function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function getSnapshot() {
+  return window.localStorage.getItem("theme") === "light" ? "light" : "dark";
+}
+
+function getServerSnapshot() {
+  return "dark";
+}
+
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("dark");
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const stored = window.localStorage.getItem("theme");
-    const initial = stored === "light" || stored === "dark" ? stored : "dark";
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
+  const toggleTheme = useCallback(() => {
+    window.localStorage.setItem(
+      "theme",
+      getSnapshot() === "dark" ? "light" : "dark",
+    );
+    listeners.forEach((listener) => listener());
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

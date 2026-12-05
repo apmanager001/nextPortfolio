@@ -114,6 +114,7 @@ const ProjectSection = () => {
         "NPM",
         "Calendar",
         <img
+          key="npm-downloads"
           src="https://img.shields.io/npm/dw/simple-react-heatcalendar"
           alt="NPM Downloads"
         />,
@@ -163,7 +164,7 @@ const ProjectSection = () => {
         name: project.title,
         description: project.description,
         url: project.href,
-        image: `https://robertfoley.dev${project.imgSrc}`,
+        image: `https://robertfoley.us${project.imgSrc}`,
         author: {
           "@type": "Person",
           name: "Robert Foley",

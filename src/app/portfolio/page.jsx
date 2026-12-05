@@ -1,10 +1,10 @@
 import React from "react";
 import ProjectSection from "./comp/projects";
 import Frameworks from "./comp/frameworks";
-import { Code2, Briefcase, Award, BriefcaseBusiness } from "lucide-react";
-import Timeline from "./comp/timeline";
+import { Code2, Briefcase, Award } from "lucide-react";
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Portfolio",
   description:
     "Explore my portfolio of full-stack development projects. From React applications to NPM packages, see my work with technologies like Next.js, MongoDB, Express, and more.",
@@ -23,12 +23,10 @@ export const metadata = {
     title: "Portfolio | Robert Foley - Full Stack Developer",
     description:
       "Explore my portfolio of full-stack development projects. From React applications to NPM packages, see my work with technologies like Next.js, MongoDB, Express, and more.",
-    url: "https://robertfoley.dev/portfolio",
+    url: "https://robertfoley.us/portfolio",
     images: [
       {
         url: "/projects/npm.jpg",
-        width: 1200,
-        height: 630,
         alt: "Robert Foley Portfolio - Full Stack Development Projects",
       },
     ],
@@ -41,7 +39,7 @@ export const metadata = {
     images: ["/projects/npm.jpg"],
   },
   alternates: {
-    canonical: "https://robertfoley.dev/portfolio",
+    canonical: "https://robertfoley.us/portfolio",
   },
 };
 
@@ -109,18 +107,6 @@ const Portfolio = () => {
           </p>
         </div>
         <Frameworks />
-      </div>
-      <div className="container mx-auto px-4 py-16 flex flex-col items-center">
-        <div className="text-center mb-12 md:mb-0">
-          <h2 className="text-4xl font-bold mb-4 flex items-center justify-center gap-3">
-            <BriefcaseBusiness className="w-8 h-8 text-primary" />
-            Resume
-          </h2>
-          <p className="text-lg opacity-70 max-w-2xl mx-auto">
-            My professional journey, education, and accomplishments my career
-          </p>
-        </div>
-        <Timeline />
       </div>
       {/* Projects Section */}
       <div className="container mx-auto px-4 py-16">

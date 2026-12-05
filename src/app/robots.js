@@ -5,6 +5,6 @@ export default function robots() {
       allow: "/",
       disallow: ["/private/", "/admin/"],
     },
-    sitemap: "https://robertfoley.dev/sitemap.xml",
+    sitemap: "https://robertfoley.us/sitemap.xml",
   };
 }

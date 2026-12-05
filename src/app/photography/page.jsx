@@ -22,12 +22,10 @@ export const metadata = {
     title: "Photography Portfolio | Robert Foley",
     description:
       "Explore my photography portfolio featuring travel photos from Thailand, Cambodia, and local adventures in Cheboygan. Capturing moments from around the world.",
-    url: "https://robertfoley.dev/photography",
+    url: "https://robertfoley.us/photography",
     images: [
       {
         url: "/photos/1.jpg",
-        width: 1200,
-        height: 630,
         alt: "Robert Foley Photography Portfolio - Travel Photos",
       },
     ],
@@ -40,7 +38,7 @@ export const metadata = {
     images: ["/photos/1.jpg"],
   },
   alternates: {
-    canonical: "https://robertfoley.dev/photography",
+    canonical: "https://robertfoley.us/photography",
   },
 };
 

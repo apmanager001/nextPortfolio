@@ -80,14 +80,6 @@ const Footer = () => {
             >
               <Twitter className="w-5 h-5" />
             </Link>
-            <Link
-              href="https://robertfoley.substack.com/"
-              target="_blank"
-              aria-label="Substack"
-              className="inline-flex items-center justify-center rounded-full border border-base-300 px-3 py-1 text-xs hover:border-[#cfff04] hover:text-[#cfff04] transition-colors"
-            >
-              Substack
-            </Link>
           </div>
         </div>
       </div>

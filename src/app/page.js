@@ -4,6 +4,7 @@ import Image from "next/image";
 import AnimatedSection from "./components/AnimatedSection";
 import ProjectGrid from "./components/ProjectGrid";
 import SkillsGrid from "./components/SkillsGrid";
+import Timeline from "./components/Timeline";
 import { projects } from "./portfolio/projects";
 
 export const metadata = {
@@ -23,12 +24,10 @@ export const metadata = {
     title: "Robert Foley – Full-Stack Developer & Creative Problem Solver",
     description:
       "Explore projects, travel, and photography from full-stack developer Robert Foley.",
-    url: "https://robertfoley.dev",
+    url: "https://robertfoley.us",
     images: [
       {
         url: "/profile.jpg",
-        width: 1200,
-        height: 630,
         alt: "Robert Foley - Full Stack Developer",
       },
     ],
@@ -41,7 +40,7 @@ export const metadata = {
     images: ["/profile.jpg"],
   },
   alternates: {
-    canonical: "https://robertfoley.dev",
+    canonical: "https://robertfoley.us",
   },
 };
 
@@ -160,6 +159,23 @@ export default function Home() {
           </p>
         </div>
         <SkillsGrid />
+      </AnimatedSection>
+
+      {/* Experience */}
+      <AnimatedSection className="space-y-8">
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#cfff04]">
+            Experience
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Career & Education
+          </h2>
+          <p className="max-w-xl text-sm text-base-content/80">
+            From client-facing finance roles to full-stack development—the
+            path that shaped how I build.
+          </p>
+        </div>
+        <Timeline />
       </AnimatedSection>
 
       {/* Resume / CTA */}

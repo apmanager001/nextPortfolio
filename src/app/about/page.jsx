@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import AnimatedSection from "../components/AnimatedSection";
-import Timeline from "../portfolio/comp/timeline";
+import Timeline from "../components/Timeline";
 import { Camera, Globe2, MapPin, ArrowRight } from "lucide-react";
 
 export const metadata = {
@@ -20,12 +20,10 @@ export const metadata = {
     title: "About | Robert Foley - Full Stack Developer",
     description:
       "Developer, traveler, and photographer – learn more about the person behind the projects.",
-    url: "https://robertfoley.dev/about",
+    url: "https://robertfoley.us/about",
     images: [
       {
         url: "/profile.jpg",
-        width: 1200,
-        height: 630,
         alt: "About Robert Foley - Full Stack Developer",
       },
     ],
@@ -38,7 +36,7 @@ export const metadata = {
     images: ["/profile.jpg"],
   },
   alternates: {
-    canonical: "https://robertfoley.dev/about",
+    canonical: "https://robertfoley.us/about",
   },
 };
 

@@ -108,7 +108,7 @@ export async function POST(request) {
       from,
       to,
       replyTo: email,
-      subject: `New message from ${name} via robertfoley.dev`,
+      subject: `New message from ${name} via robertfoley.us`,
       text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
     });
 
